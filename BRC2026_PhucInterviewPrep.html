@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRC2026 · Phúc's Interview Arsenal</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f0e0c;
+  --paper: #f5f0e8;
+  --accent: #c8401a;
+  --accent2: #2a5f8f;
+  --gold: #c9980a;
+  --muted: #8a8070;
+  --card: #fffdf7;
+  --border: #d4cfc4;
+  --green: #1a6b3c;
+  --tag-bg: #e8e0d0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Lora', serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.hero {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 48px 40px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 40px,
+    rgba(255,255,255,0.02) 40px,
+    rgba(255,255,255,0.02) 41px
+  );
+}
+.hero-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.05;
+  margin-bottom: 10px;
+}
+.hero h1 span { color: var(--accent); }
+.hero-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: #aaa;
+  margin-top: 8px;
+}
+.hero-badges {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 20px;
+}
+.badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 2px;
+  color: #ccc;
+}
+
+/* ── NAV TABS ── */
+.nav-tabs {
+  background: var(--ink);
+  padding: 0 40px;
+  display: flex;
+  gap: 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  overflow-x: auto;
+}
+.nav-tab {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #777;
+  padding: 14px 18px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.nav-tab:hover { color: var(--paper); }
+.nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── MAIN ── */
+.main { max-width: 1000px; margin: 0 auto; padding: 40px 24px 80px; }
+
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  position: relative;
+}
+.card-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+.card h3 .q-type {
+  font-size: 10px;
+  font-family: 'DM Mono', monospace;
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* answer reveal */
+.answer-toggle {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent2);
+  cursor: pointer;
+  border: 1px solid var(--accent2);
+  padding: 6px 14px;
+  display: inline-block;
+  margin-bottom: 0;
+  transition: all 0.15s;
+  user-select: none;
+}
+.answer-toggle:hover { background: var(--accent2); color: white; }
+.answer-body {
+  display: none;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.answer-body.open { display: block; }
+.answer-body p { line-height: 1.8; font-size: 15px; margin-bottom: 12px; color: #2a2520; }
+.answer-body strong { color: var(--ink); font-weight: 600; }
+.highlight-box {
+  background: #fff8e6;
+  border-left: 3px solid var(--gold);
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-size: 14px;
+  font-family: 'DM Mono', monospace;
+  line-height: 1.7;
+}
+.tip-box {
+  background: #e8f4ec;
+  border-left: 3px solid var(--green);
+  padding: 10px 14px;
+  margin: 10px 0;
+  font-size: 13px;
+  font-family: 'DM Mono', monospace;
+  color: var(--green);
+}
+.warn-box {
+  background: #fdf0ed;
+  border-left: 3px solid var(--accent);
+  padding: 10px 14px;
+  margin: 10px 0;
+  font-size: 13px;
+  font-family: 'DM Mono', monospace;
+  color: var(--accent);
+}
+
+/* Section headers */
+.sec-header {
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+}
+.sec-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+}
+.sec-header p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 6px;
+  font-family: 'DM Mono', monospace;
+}
+
+.group-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 32px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.group-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── PRACTICE MODE ── */
+.practice-card {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 4px;
+  padding: 40px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.practice-card .q-display {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 20px 0 32px;
+  min-height: 80px;
+}
+.practice-card .q-cat {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.btn-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.btn {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 12px 24px;
+  border: none;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.15s;
+}
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover { background: #a83415; }
+.btn-secondary { background: transparent; color: var(--paper); border: 1px solid rgba(255,255,255,0.3); }
+.btn-secondary:hover { border-color: var(--paper); }
+.btn-reveal { background: var(--gold); color: var(--ink); }
+.btn-reveal:hover { background: #b8870a; }
+
+.hint-area {
+  background: rgba(255,255,255,0.07);
+  border-radius: 3px;
+  padding: 20px;
+  margin-top: 20px;
+  text-align: left;
+  display: none;
+}
+.hint-area.open { display: block; }
+.hint-area p { font-size: 14px; line-height: 1.8; color: #ddd; }
+.hint-area strong { color: var(--gold); }
+.practice-counter {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 16px;
+}
+
+/* ── KNOWLEDGE CARDS ── */
+.know-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 22px 26px;
+  margin-bottom: 16px;
+  border-radius: 4px;
+}
+.know-card h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--accent2);
+}
+.know-card ul {
+  padding-left: 20px;
+  line-height: 1.9;
+  font-size: 14.5px;
+  color: #2a2520;
+}
+.know-card ul li { margin-bottom: 4px; }
+.know-card .formula {
+  font-family: 'DM Mono', monospace;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 16px;
+  border-radius: 3px;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+/* ── SALARY SECTION ── */
+.salary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 12px 0;
+}
+.salary-table th {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 14px;
+  text-align: left;
+}
+.salary-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.salary-table tr:last-child td { border-bottom: none; }
+
+/* ── COMPANY SECTION ── */
+.company-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+@media (max-width: 600px) { .company-grid { grid-template-columns: 1fr; } }
+.company-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 4px;
+}
+.company-item h5 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.company-item p { font-size: 13.5px; line-height: 1.75; color: #2a2520; }
+
+/* progress bar */
+.progress-bar-wrap {
+  background: var(--border);
+  border-radius: 2px;
+  height: 4px;
+  margin: 8px 0 4px;
+}
+.progress-bar {
+  background: var(--accent);
+  height: 4px;
+  border-radius: 2px;
+  transition: width 0.4s;
+}
+
+/* tags */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  padding: 3px 9px;
+  background: var(--tag-bg);
+  border-radius: 2px;
+  color: var(--muted);
+}
+.tag.accent { background: #fde8e2; color: var(--accent); }
+.tag.blue { background: #ddeaf5; color: var(--accent2); }
+.tag.green { background: #ddf0e5; color: var(--green); }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">🎯 Interview Arsenal · BRC2026</div>
+  <h1>ĐÀO QUANG PHÚC<br><span>Solution Engineer Prep</span></h1>
+  <div class="hero-sub">Base.vn · Customer Success · Presales Track · HCM 2026</div>
+  <div class="hero-badges">
+    <span class="badge">CV ↔ JD Aligned</span>
+    <span class="badge">Practice Mode</span>
+    <span class="badge">Chuyên ngành SaaS</span>
+    <span class="badge">Salary Strategy</span>
+    <span class="badge">Company Intel</span>
+  </div>
+</div>
+
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="showSection('questions')">❶ Câu hỏi & Gợi ý</div>
+  <div class="nav-tab" onclick="showSection('practice')">❷ Practice Mode</div>
+  <div class="nav-tab" onclick="showSection('knowledge')">❸ Ôn Chuyên Ngành</div>
+  <div class="nav-tab" onclick="showSection('company')">❹ Company Intel</div>
+  <div class="nav-tab" onclick="showSection('salary')">❺ Salary Talk</div>
+  <div class="nav-tab" onclick="showSection('strengths')">❻ Điểm Mạnh Cá Nhân</div>
+</div>
+
+<div class="main">
+
+<!-- ══════════════════════════════════════
+     SECTION 1: QUESTIONS
+══════════════════════════════════════ -->
+<div class="section active" id="section-questions">
+  <div class="sec-header">
+    <h2>Bộ Câu Hỏi Phỏng Vấn + Gợi Ý Trả Lời</h2>
+    <p>Click "Xem gợi ý" để mở hướng dẫn trả lời tối ưu cho từng câu — được thiết kế riêng cho profile của Phúc</p>
+  </div>
+
+  <!-- GROUP A -->
+  <div class="group-label">A · Giới thiệu bản thân & Định hướng</div>
+
+  <div class="card">
+    <div class="card-num">A-01 · Warmup Classic</div>
+    <h3><span class="q-type">Mở đầu</span>Hãy giới thiệu về bản thân trong 2 phút.</h3>
+    <span class="answer-toggle" onclick="toggleAnswer(this)">Xem gợi ý →</span>
+    <div class="answer-body">
+      <p><strong>Cấu trúc PREP:</strong> Present → Relevant past → Evidence → Future (tại sao Base)</p>
+      <div class="highlight-box">
+"Em là Phúc — sinh viên năm cuối ngành Giải pháp TMĐT tại UEF. Em đứng ở giao điểm giữa công nghệ và vận hành doanh nghiệp từ khá sớm: 2 năm freelance website giúp em học cách hiểu bài toán của khách hàng trước khi viết một dòng code. Rồi 2.5 tháng tại DKSH là lần đầu tiên em xử lý bài toán vận hành ở quy mô tập đoàn đa quốc gia — nâng Master Data accuracy từ 46% lên 98% bằng cách làm root-cause analysis thay vì chỉ fix từng lỗi đơn lẻ. Điều đó xác nhận rằng em thích nhất là giai đoạn chẩn đoán vấn đề — hiểu tại sao trước khi đề xuất cái gì. Đó cũng là lý do em ứng tuyển vào vị trí Solution Engineer tại Base: được đo lường trực tiếp bằng Win Rate và doanh thu tạo ra là môi trường phát triển lý tưởng với em."</div>
+      <div class="tip-box">✓ Kết bằng "tại sao Base" — không phải tại sao ngành, không phải tại sao mình. Tại sao BASE cụ thể.</div>
+      <div class="warn-box">✗ Đừng đọc CV. Kể chuyện, không liệt kê.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">A-02 · Career Direction</div>
+    <h3><span class="q-type">Định hướng</span>Tại sao bạn chọn Solution Engineer thay vì BA, DA hay Product?</h3>
+    <span class="answer-toggle" onclick="toggleAnswer(this)">Xem gợi ý →</span>
+    <div class="answer-body">
+      <p>Đây là câu hỏi về <strong>self-awareness</strong>. Phúc cần thể hiện rằng đây là lựa chọn chủ động, không phải vì không có lựa chọn khác.</p>
+      <div class="highlight-box">
+"BA tốt khi em đã hiểu sản phẩm, DA tốt khi em muốn xây model dài hạn — nhưng SoE là nơi duy nhất em được làm cả hai đồng thời, ngay trong moment deal đang diễn ra. Em thích cái áp lực đó: phải hiểu nghiệp vụ đủ sâu để thiết kế solution, đồng thời phải storytell đủ tốt để C-level thấy giá trị trong 45 phút demo. Và quan trọng nhất — kết quả có thể đo được ngay: Win Rate. Không cần đợi 6 tháng mới biết mình đang làm đúng hay sai."</div>
+      <div class="tip-box">✓ Nhấn: "đo lường trực tiếp bằng kết quả" — đây là ngôn ngữ của Base.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">A-03 · Ambition Check</div>
+    <h3><span class="q-type">Định hướng</span>5 năm tới bạn muốn ở đâu?</h3>
+    <span class="answer-toggle" onclick="toggleAnswer(this)">Xem gợi ý →</span>
+    <div class="answer-body">
+      <div class="highlight-box">
+"Trong 2 năm, em muốn trở thành SoE có thể đứng độc lập trong các deal phức tạp — hiểu ngành, hiểu sản phẩm Base đủ để thiết kế solution mà không cần lean nhiều vào leader. Năm 3-4, mục tiêu là build được một framework hoặc bộ solution đóng gói cho một ngành cụ thể — giúp rút ngắn cycle demo cho cả team. 5 năm, em muốn ở vị trí lead hoặc manager, nơi có thể scale những gì mình học được cho người mới. Lộ trình 'Key Players' mà Base đề cập — đó không phải là điểm kết thúc với em, đó là checkpoint."</div>
+      <div class="tip-box">✓ Liên kết rõ với lộ trình của Base (Key Players sau 2 năm) — thể hiện bạn đã đọc kỹ JD.</div>
+    </div>
+  </div>
+
+  <!-- GROUP B -->
+  <div class="group-label">B · Câu hỏi về CV & Kinh nghiệm</div>
+
+  <div class="card">
+    <div class="card-num">B-01 · Deep Dive</div>
+    <h3><span class="q-type">Kinh nghiệm</span>Kể chi tiết về dự án nâng Master Data từ 46% lên 98% tại DKSH.</h3>
+    <span class="answer-toggle" onclick="toggleAnswer(this)">Xem gợi ý →</span>
+    <div class="answer-body">
+      <p>Đây là câu hỏi <strong>quan trọng nhất</strong> — là bằng chứng mạnh nhất cho profile của Phúc. Dùng cấu trúc STAR nhưng đừng dùng từ "STAR".</p>
+      <div class="highlight-box">
+<strong>Situation:</strong> "Em vào DKSH khi họ đang triển khai hệ thống SFA mới. Master Data cho 3 teams Sales có độ chính xác chỉ 46% — tức gần 1 nửa dữ liệu về khách hàng, vùng bán hàng, sản phẩm là sai hoặc thiếu. Điều đó trực tiếp ảnh hưởng đến routing của Sales Rep và tính chính xác của hoa hồng."
+
+<strong>Task:</strong> "Em được giao làm sạch và chuẩn hoá toàn bộ bộ dữ liệu này trong 2.5 tháng."
+
+<strong>Action:</strong> "Em không bắt đầu bằng cách fix từng dòng. Em làm data profiling trước — phân tích pattern lỗi để tìm nguồn gốc. Phát hiện ra 3 root cause chính: dữ liệu từ ERP, SFA và CRM không có mapping nhất quán; không có validation rule khi nhập liệu; và ownership không rõ — ai cũng có thể sửa. Em thiết kế lại quy trình xử lý, viết SQL script để auto-detect mismatch, và xây User Guide cho đội Sales để duy trì sau khi em rời đi."
+
+<strong>Result:</strong> "Sau 2.5 tháng: 98% accuracy. Nhưng quan trọng hơn là hệ thống không bị regression sau khi em bàn giao — vì em fix root cause, không chỉ fix symptom."</div>
+      <div class="tip-box">✓ Kết câu bằng insight: "fix root cause thay vì symptom" — đây chính là tư duy SoE.</div>
+      <div class="warn-box">✗ Đừng giải thích kỹ thuật SQL quá sâu. Focus vào tư duy vận hành.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">B-02 · Freelance Angle</div>
+    <h3><span class="q-type">Kinh nghiệm</span>Tư vấn website freelance dạy bạn điều gì về làm việc với khách hàng?</h3>
+    <span class="answer-toggle" onclick="toggleAnswer(this)">Xem gợi ý →</span>
+    <div class="answer-body">
+      <div class="highlight-box">
+"Dạy em một bài học rất thực: khách hàng không biết họ muốn gì — họ chỉ biết họ đang đau ở đâu. Lần đầu tiên, em làm đúng theo yêu cầu của khách — và họ không thích. Vì yêu cầu đó không phải là nhu cầu thật. Từ đó em học cách hỏi khác: không hỏi 'bạn muốn website trông như thế nào' mà hỏi 'website này cần làm gì để bạn thấy nó thành công?'. Đó là tư duy discovery mà em thấy rất aligned với vai trò SoE — phân tích bài toán trước khi đề xuất giải pháp."</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">B-03 · Research Background</div>
+    <h3><span class="q-type">Kinh nghiệm</span>Nghiên cứu khoa học về hành vi người dùng liên quan gì đến vị trí này?</h3>
+    <span class="answer-toggle" onclick="toggleAnswer(this)">Xem gợi ý →</span>
+    <div class="answer-body">
+      <div class="highlight-box">
+"Nghiên cứu hành vi người dùng dạy em cách xây hypothesis trước khi kết luận, cách thiết kế A/B test để kiểm chứng thay vì tin vào gut feel, và cách đọc số liệu mà không bị bias. Trong SoE context, điều đó translate thành: khi khách hàng nói 'chúng tôi cần CRM' — em không vội đồng ý. Em sẽ hỏi thêm để kiểm tra xem đó có thực sự là nhu cầu hay chỉ là giải pháp họ đã nghĩ sẵn. Tư duy research giúp em distinguish between correlation và causation trong bài toán vận hành của khách hàng."</div>
+    </div>
+  </div>
+
+  <!-- GROUP C -->
+  <div class="group-label">C · Câu hỏi về tư duy giải pháp (Core SoE Skills)</div>
+
+  <div class="card">
+    <div class="card-num">C-01 · Problem Solving</div>
+    <h3><span class="q-type">Tư duy</span>Một khách hàng nói "chúng tôi muốn tất cả nhân viên báo cáo real-time". Bạn làm gì đầu tiên?</h3>
+    <span class="answer-toggle" onclick="toggleAnswer(this)">Xem gợi ý →</span>
+    <div class="answer-body">
+      <p>Đây là <strong>case study nhỏ</strong> — họ đang test tư duy discovery của bạn.</p>
+      <div class="highlight-box">
+"Đầu tiên em sẽ không đồng ý ngay — vì 'real-time reporting cho tất cả nhân viên' là solution, không phải problem. Em sẽ hỏi: Hiện tại quy trình báo cáo của anh/chị đang như thế nào? Thường mất bao lâu từ khi data phát sinh đến khi manager nhìn thấy? Đã có trường hợp nào quyết định sai hoặc chậm vì thông tin không kịp thời chưa? Mục tiêu của em là tìm ra bài toán thật trước khi đề xuất module nào của Base phù hợp — vì real-time reporting có thể là giải pháp đúng, hoặc có thể vấn đề thật là quy trình nhập liệu quá thủ công."</div>
+      <div class="tip-box">✓ Keyword: Discovery → Root Cause → Solution fit. Đây là SoE thinking pattern.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">C-02 · Demo Thinking</div>
+    <h3><span class="q-type">Tư duy</span>Làm thế nào bạn chuẩn bị một buổi demo thuyết phục cho C-level?</h3>
+    <span class="answer-toggle" onclick="toggleAnswer(this)">Xem gợi ý →</span>
+    <div class="answer-body">
+      <div class="highlight-box">
+"3 bước em nghĩ là quan trọng nhất:
+
+1. <strong>Personalize scenario</strong>: Không demo generic. Dùng data thật / ngành thật của khách hàng. Nếu họ là công ty phân phối, demo với bài toán territory management — không phải bài toán HR.
+
+2. <strong>Lead with pain, not feature</strong>: Mở đầu bằng vấn đề họ đang gặp, không phải tính năng của Base. 'Hôm nay em sẽ chứng minh Base có thể giúp anh/chị giảm thời gian tổng hợp báo cáo từ 3 ngày xuống còn 2 giờ.'
+
+3. <strong>Make it interactive</strong>: C-level không thích ngồi xem. Em sẽ hỏi checkpoint: 'Anh/chị thấy flow này có match với quy trình hiện tại không?' — để giữ sự engage và phát hiện objection sớm."</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">C-03 · Systems Thinking</div>
+    <h3><span class="q-type">Tư duy</span>Mô tả cách bạn tiếp cận một bài toán vận hành phức tạp mà bạn chưa gặp bao giờ.</h3>
+    <span class="answer-toggle" onclick="toggleAnswer(this)">Xem gợi ý →</span>
+    <div class="answer-body">
+      <div class="highlight-box">
+"Em thường dùng 3 lens:
+
+<strong>1. Flow lens:</strong> Ai làm gì → thông tin đi đâu → quyết định được ra bởi ai. Vẽ luồng nghiệp vụ ra để thấy điểm nghẽn.
+
+<strong>2. Data lens:</strong> Dữ liệu nào đang tồn tại, ở đâu, ai sở hữu, độ tin cậy bao nhiêu. Vì nhiều 'vấn đề quy trình' thực ra là vấn đề data quality.
+
+<strong>3. Incentive lens:</strong> Người thực thi quy trình đang được đo lường bằng KPI gì? Vì quy trình tốt nhưng KPI lệch thì sẽ không được follow."</div>
+      <div class="tip-box">✓ Đây là câu để show off research + DKSH experience cùng lúc.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">C-04 · Objection Handling</div>
+    <h3><span class="q-type">Tư duy</span>Khách hàng nói "Base đắt hơn đối thủ 30%". Bạn phản hồi như thế nào?</h3>
+    <span class="answer-toggle" onclick="toggleAnswer(this)">Xem gợi ý →</span>
+    <div class="answer-body">
+      <div class="highlight-box">
+"Em sẽ không defend giá ngay. Câu đầu tiên: 'Anh/chị so sánh với giải pháp nào ạ?' — vì nếu không biết benchmark, mình không thể argue.
+
+Sau đó reframe từ cost sang ROI: 'Nếu Base giúp rút ngắn 50% thời gian làm báo cáo của team 10 người, và mỗi người tốn 4 tiếng/tuần hiện tại — đó là 20 giờ/tuần tiết kiệm được. Với mức lương trung bình, 30% premium của Base sẽ hoàn vốn trong bao nhiêu tháng?'
+
+Mục tiêu không phải là thắng tranh luận về giá — mà là chuyển câu hỏi từ 'đắt bao nhiêu' sang 'đáng bao nhiêu'."</div>
+    </div>
+  </div>
+
+  <!-- GROUP D -->
+  <div class="group-label">D · Câu hỏi hành vi & Soft Skills</div>
+
+  <div class="card">
+    <div class="card-num">D-01 · Resilience</div>
+    <h3><span class="q-type">Hành vi</span>Kể về lần bạn thất bại hoặc mắc sai lầm và bạn đã xử lý thế nào.</h3>
+    <span class="answer-toggle" onclick="toggleAnswer(this)">Xem gợi ý →</span>
+    <div class="answer-body">
+      <div class="highlight-box">
+"Trong một dự án freelance, em tự tin skip bước wireframe validation với client — vì đã làm nhiều lần, em nghĩ mình hiểu yêu cầu. Kết quả: sau 3 tuần build, client reject hoàn toàn về mặt UX vì flow không match với cách nhân viên của họ thực sự làm việc. Em mất thêm 2 tuần làm lại, không charge thêm phí.
+
+Bài học: người làm giải pháp không được assume — dù đã có kinh nghiệm. Từ đó em luôn có 1 bước validation trung gian, dù nhỏ, trước khi đi vào build. Đó cũng là lý do em rất coi trọng giai đoạn PoC/Showcase trong quy trình SoE."</div>
+      <div class="tip-box">✓ Kết bằng lesson → behaviour change. Không chỉ kể chuyện buồn.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">D-02 · Coachability</div>
+    <h3><span class="q-type">Hành vi</span>Bạn học nhanh thế nào khi vào môi trường hoàn toàn mới?</h3>
+    <span class="answer-toggle" onclick="toggleAnswer(this)">Xem gợi ý →</span>
+    <div class="answer-body">
+      <div class="highlight-box">
+"Em học theo cách 'observe → replicate → adapt'. Tuần đầu tại DKSH em chủ động shadow các buổi họp business review dù không được giao. Không hiểu thì note lại, sau đó hỏi một lần — tổng hợp tất cả câu hỏi rồi hỏi cùng lúc để không làm phiền nhiều lần. Thường sau 2-3 tuần em có thể làm việc tự lập phần lớn task.
+
+Điều em chú ý nhất khi học: tìm người giỏi nhất trong team và học cách họ frame vấn đề — không chỉ học workflow."</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">D-03 · Pressure Handling</div>
+    <h3><span class="q-type">Hành vi</span>Nếu deal lớn, demo ngày mai mà hôm nay khách hàng thay đổi yêu cầu hoàn toàn — bạn làm gì?</h3>
+    <span class="answer-toggle" onclick="toggleAnswer(this)">Xem gợi ý →</span>
+    <div class="answer-body">
+      <div class="highlight-box">
+"Bước 1: Không panic. Hỏi ngay: yêu cầu thay đổi là gì và tại sao thay đổi vào lúc này? Hiểu được trigger thì mới biết mức độ nghiêm trọng.
+
+Bước 2: Triage — phần nào trong demo hiện tại vẫn giữ được, phần nào cần adjust. Thường không phải toàn bộ thay đổi.
+
+Bước 3: Báo ngay với Sales lead để align expectation với khách hàng — đôi khi negotiate thêm 30 phút presentation buffer là giải pháp tốt hơn cố làm demo hoàn hảo lúc 2am.
+
+Áp lực không nguy hiểm — áp lực mà không có plan mới nguy hiểm."</div>
+    </div>
+  </div>
+
+  <!-- GROUP E -->
+  <div class="group-label">E · Câu hỏi về Base & Động lực</div>
+
+  <div class="card">
+    <div class="card-num">E-01 · Company Knowledge</div>
+    <h3><span class="q-type">Về Base</span>Tại sao Base mà không phải Salesforce, SAP hay một SaaS khác?</h3>
+    <span class="answer-toggle" onclick="toggleAnswer(this)">Xem gợi ý →</span>
+    <div class="answer-body">
+      <div class="highlight-box">
+"Salesforce hay SAP phù hợp nếu mục tiêu của em là implementation của một sản phẩm fixed. Nhưng em muốn hiểu sâu hơn về cách doanh nghiệp Việt vận hành — với tất cả sự phức tạp riêng của thị trường: đa kênh, quyết định nhiều tầng, văn hoá báo cáo khác biệt.
+
+Base là nền tảng 'Make in Vietnam' phục vụ SME Việt — nghĩa là bài toán ở đây sẽ phản ánh thực tế vận hành Việt Nam thật sự. Em học được nhiều hơn ở đây trong 2 năm so với triển khai Salesforce template cho 5 năm.
+
+Và điều em đánh giá cao nhất: Win Rate là KPI đo trực tiếp. Không có metric nào khiến người trẻ trưởng thành nhanh hơn là metric mà mình không thể blame vào người khác."</div>
+      <div class="tip-box">✓ Thể hiện bạn đã research kỹ về Base. Mention APEA 2023 nếu muốn impress thêm.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">E-02 · Culture Fit</div>
+    <h3><span class="q-type">Về Base</span>Base có văn hoá "Revenue Oriented" — bạn cảm thấy thế nào về việc được đo lường trực tiếp bằng doanh thu?</h3>
+    <span class="answer-toggle" onclick="toggleAnswer(this)">Xem gợi ý →</span>
+    <div class="answer-body">
+      <div class="highlight-box">
+"Đó là một trong những lý do chính em apply. Em đã trải qua môi trường mà kết quả công việc đo được bằng KPI rõ ràng tại DKSH — và em nhận ra mình làm việc tốt hơn khi có số liệu cụ thể. 'Effort' mà không có outcome đo được thì rất khó biết mình đang đúng hướng không.
+
+Với SoE, Win Rate là metric trung thực nhất — nó không thể gian lận. Và em thích điều đó. Nếu Win Rate thấp, có nghĩa là giải pháp của mình chưa đủ thuyết phục — và đó là feedback để cải thiện, không phải để blame."</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">E-03 · Tricky Question</div>
+    <h3><span class="q-type">Về Base</span>Bạn biết gì về sản phẩm của Base?</h3>
+    <span class="answer-toggle" onclick="toggleAnswer(this)">Xem gợi ý →</span>
+    <div class="answer-body">
+      <p>Đây là <strong>trap question</strong> cho người không chuẩn bị. Phúc cần research trước.</p>
+      <div class="highlight-box">
+"Base.vn là nền tảng quản trị doanh nghiệp SaaS với hệ sinh thái module phủ toàn bộ vòng đời vận hành: từ quản lý nhân sự (Base HRM), quy trình nội bộ (Base Workflow), CRM và bán hàng (Base CRM), đến quản lý dự án và giao việc. Mô hình là all-in-one platform thay vì point solution — điều này tạo ra lợi thế về data connectivity nhưng cũng đòi hỏi implementation phức tạp hơn.
+
+Điểm em thấy thú vị nhất là Base phục vụ SME Việt — từ vài chục đến vài trăm nhân viên — nơi decision-making cycle nhanh nhưng customization needs cao. Đó là lý do vai trò SoE quan trọng: không thể dùng một template solution cho tất cả."</div>
+      <div class="warn-box">✗ ĐỪNG nói "em chưa dùng thử". Hãy dùng thử free trial trước phỏng vấn.</div>
+    </div>
+  </div>
+
+</div><!-- end section-questions -->
+
+
+<!-- ══════════════════════════════════════
+     SECTION 2: PRACTICE MODE
+══════════════════════════════════════ -->
+<div class="section" id="section-practice">
+  <div class="sec-header">
+    <h2>Practice Mode</h2>
+    <p>Xáo bài — đọc câu hỏi — tự trả lời trong đầu (hoặc nói to) — mới reveal gợi ý</p>
+  </div>
+
+  <div class="practice-card">
+    <div class="practice-counter" id="prac-counter">Câu 1 / 20</div>
+    <div class="q-cat" id="prac-cat">Loading...</div>
+    <div class="q-display" id="prac-q">Nhấn "Bắt đầu" để luyện tập</div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="startPractice()">▶ Bắt đầu</button>
+      <button class="btn btn-secondary" onclick="nextQ()">Câu tiếp →</button>
+      <button class="btn btn-reveal" onclick="toggleHint()">💡 Xem gợi ý</button>
+    </div>
+    <div class="hint-area" id="hint-area">
+      <p id="hint-text"></p>
+    </div>
+  </div>
+
+  <div class="card" style="background:#fff8f0; border-color:#f0d8c0;">
+    <h3 style="color:var(--accent);">Tips cho buổi luyện tập hiệu quả</h3>
+    <div style="font-size:14px; line-height:1.9; margin-top:10px;">
+      <p>⏱ <strong>Thời gian:</strong> Đặt timer 90 giây cho mỗi câu. Phỏng vấn thật thường không cho nhiều hơn thế.</p>
+      <p>🎙 <strong>Nói to:</strong> Luyện bằng cách nói thành tiếng — không phải đọc trong đầu. Voice pacing khác hoàn toàn.</p>
+      <p>📹 <strong>Record:</strong> Dùng điện thoại quay lại 2-3 câu. Xem lại để nhận ra filler words, tốc độ, eye contact.</p>
+      <p>🔄 <strong>Lặp lại:</strong> Câu nào trả lời tệ — làm lại 2 lần trước khi qua câu khác.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     SECTION 3: KNOWLEDGE (Chuyên ngành)
+══════════════════════════════════════ -->
+<div class="section" id="section-knowledge">
+  <div class="sec-header">
+    <h2>Ôn Tập Chuyên Ngành</h2>
+    <p>SaaS · B2B Sales · Presales · Business Operations · Data fundamentals</p>
+  </div>
+
+  <div class="group-label">I · SaaS & B2B Business Model</div>
+
+  <div class="know-card">
+    <h4>SaaS Business Model Fundamentals</h4>
+    <ul>
+      <li><strong>ARR (Annual Recurring Revenue):</strong> Doanh thu định kỳ hàng năm — metric trung tâm của SaaS. Base tính bằng số contract × giá trị hợp đồng năm.</li>
+      <li><strong>MRR:</strong> Monthly Recurring Revenue = ARR / 12. Dùng để track growth hàng tháng.</li>
+      <li><strong>Churn Rate:</strong> % khách hàng rời bỏ trong kỳ. Churn cao = sản phẩm/CS có vấn đề.</li>
+      <li><strong>NRR (Net Revenue Retention):</strong> Doanh thu giữ lại + upsell − churn. &gt;100% = growth từ existing customers.</li>
+      <li><strong>CAC (Customer Acquisition Cost):</strong> Chi phí để có 1 khách hàng mới. SoE ảnh hưởng CAC qua Win Rate.</li>
+      <li><strong>LTV (Lifetime Value):</strong> Tổng doanh thu từ 1 khách hàng trong suốt vòng đời. LTV/CAC &gt;3 là healthy.</li>
+    </ul>
+    <div class="formula">Win Rate = Số deal thắng / Tổng số deal đi vào pipeline × 100%</div>
+    <div class="formula">LTV = ARPU × Gross Margin × (1 / Churn Rate)</div>
+  </div>
+
+  <div class="know-card">
+    <h4>B2B Sales Funnel & Presales Role</h4>
+    <ul>
+      <li><strong>Lead → Qualified Lead → Discovery → Demo/PoC → Proposal → Negotiation → Close</strong></li>
+      <li><strong>SoE vào lúc nào:</strong> Từ Discovery onwards — đặc biệt quan trọng ở Demo/PoC stage.</li>
+      <li><strong>Discovery:</strong> Giai đoạn hỏi để hiểu bài toán thật. Không bán ở đây.</li>
+      <li><strong>PoC (Proof of Concept):</strong> Chứng minh solution hoạt động với data/scenario thật của khách.</li>
+      <li><strong>Showcase:</strong> Demo được chuẩn bị sẵn, không cần customize real-time.</li>
+      <li><strong>Champion:</strong> Người bên trong khách hàng "ủng hộ" Base. SoE cần build champion sớm.</li>
+      <li><strong>Stakeholder map:</strong> User ≠ Buyer ≠ Decision Maker. Phải hiểu ai quyết định, ai ảnh hưởng.</li>
+    </ul>
+  </div>
+
+  <div class="know-card">
+    <h4>SME Vietnam — Bối cảnh thị trường</h4>
+    <ul>
+      <li>~800,000 doanh nghiệp SME tại Việt Nam (2024). 97% tổng số doanh nghiệp.</li>
+      <li>SME Việt đặc thù: quyết định tập trung (thường là chủ/CEO), ngại thay đổi quy trình, coi trọng ROI ngắn hạn.</li>
+      <li>Pain points phổ biến: Excel chạy thủ công, báo cáo chậm, dữ liệu phân tán, khó kiểm soát đội ngũ phân tán.</li>
+      <li>Digital transformation wave: áp lực từ đối thủ lớn hơn buộc SME phải số hoá, nhưng ngân sách hạn chế.</li>
+      <li>Base targets: từ 50 đến ~1,000 nhân viên. Mid-market segment đang grow nhanh.</li>
+    </ul>
+  </div>
+
+  <div class="group-label">II · Solution Design Framework</div>
+
+  <div class="know-card">
+    <h4>MEDDIC / MEDDPICC Framework (B2B Qualification)</h4>
+    <ul>
+      <li><strong>M — Metrics:</strong> Khách hàng đo thành công bằng gì? Tiết kiệm bao nhiêu giờ? Tăng doanh thu bao nhiêu %?</li>
+      <li><strong>E — Economic Buyer:</strong> Ai ký ngân sách? Không phải lúc nào cũng là người mình đang nói chuyện.</li>
+      <li><strong>D — Decision Criteria:</strong> Họ đánh giá vendor bằng criteria nào? Giá? Tích hợp? Ease of use?</li>
+      <li><strong>D — Decision Process:</strong> Quy trình ra quyết định bên trong như thế nào? Có bao nhiêu vòng approval?</li>
+      <li><strong>I — Identify Pain:</strong> Pain càng cụ thể, deal càng chắc. "Chúng tôi muốn cải thiện" khác với "Mỗi tuần tôi mất 10 tiếng cho việc này".</li>
+      <li><strong>C — Champion:</strong> Ai bên trong đang actively support mình?</li>
+    </ul>
+  </div>
+
+  <div class="know-card">
+    <h4>Root Cause Analysis — Công cụ thực tế</h4>
+    <ul>
+      <li><strong>5 Whys:</strong> Hỏi "Tại sao?" 5 lần liên tiếp để đào đến root cause. Không dừng ở symptom.</li>
+      <li><strong>Fishbone Diagram:</strong> Map các nguyên nhân theo nhóm (People, Process, Technology, Data...).</li>
+      <li><strong>Process Map:</strong> Vẽ luồng as-is trước, sau đó identify bottleneck.</li>
+      <li><strong>Data Profiling:</strong> Phân tích pattern trong dữ liệu để phát hiện lỗi hệ thống (không phải lỗi ngẫu nhiên).</li>
+    </ul>
+    <div class="formula">Phúc đã dùng tại DKSH: Data Profiling → 5 Whys → Redesign Process → User Guide → Sustainability</div>
+  </div>
+
+  <div class="know-card">
+    <h4>CRM / SFA — Kiến thức core từ DKSH</h4>
+    <ul>
+      <li><strong>CRM (Customer Relationship Management):</strong> Quản lý thông tin và tương tác với khách hàng. Salesforce, HubSpot, Base CRM.</li>
+      <li><strong>SFA (Sales Force Automation):</strong> Tự động hoá quy trình bán hàng: visit planning, order entry, KPI tracking.</li>
+      <li><strong>Master Data:</strong> Dữ liệu nền tảng (khách hàng, sản phẩm, vùng bán) mà tất cả hệ thống phụ thuộc vào. Sai master data = sai tất cả downstream.</li>
+      <li><strong>Territory Mapping:</strong> Phân bổ vùng bán hàng cho Sales Rep. Phải được cập nhật khi thêm/xoá nhân viên.</li>
+      <li><strong>KPI Dashboard:</strong> Tổng hợp chỉ số thực địa (coverage, compliance, sell-out...) để manager ra quyết định.</li>
+    </ul>
+  </div>
+
+  <div class="group-label">III · Storytelling & Presentation Skills</div>
+
+  <div class="know-card">
+    <h4>Pyramid Principle — Cách trình bày logic</h4>
+    <ul>
+      <li><strong>BLUF (Bottom Line Up Front):</strong> Nói kết luận trước, lý do sau. C-level không có thời gian nghe build-up.</li>
+      <li><strong>SCR (Situation → Complication → Resolution):</strong> Structure cho business storytelling. Setup context → tension → giải pháp.</li>
+      <li><strong>Rule of 3:</strong> Mỗi argument không quá 3 supporting points. Nhiều hơn là mất focus.</li>
+    </ul>
+    <div class="formula">Demo structure: Pain statement → Current state (as-is) → Demo (to-be) → Quantified value → Next step</div>
+  </div>
+
+  <div class="know-card">
+    <h4>E-commerce Solution Background (UEF Major)</h4>
+    <ul>
+      <li><strong>Omnichannel:</strong> Tích hợp online (web, app, marketplace) với offline (cửa hàng, đại lý).</li>
+      <li><strong>Customer Journey:</strong> Awareness → Consideration → Purchase → Retention → Advocacy.</li>
+      <li><strong>Conversion Rate Optimization:</strong> A/B testing, funnel analysis, UX improvement.</li>
+      <li><strong>Digital Marketing Stack:</strong> CRM + Email Marketing + Analytics + Ad platforms.</li>
+      <li><strong>Kết nối với SoE:</strong> Nhiều khách hàng Base là doanh nghiệp có kênh TMĐT — Phúc có domain knowledge lợi thế.</li>
+    </ul>
+  </div>
+
+  <div class="group-label">IV · AI & Automation (Differentiator)</div>
+
+  <div class="know-card">
+    <h4>AI trong B2B SaaS — Trend hiện tại</h4>
+    <ul>
+      <li><strong>AI Copilot:</strong> AI hỗ trợ nhân viên thay vì replace — ví dụ: auto-draft email, suggest next best action trong CRM.</li>
+      <li><strong>Predictive Analytics:</strong> Dự báo churn, dự báo deal closure, dự báo demand.</li>
+      <li><strong>Process Automation:</strong> Workflow automation giảm manual task — đây là pain point phổ biến của SME VN.</li>
+      <li><strong>Vibe Code / Low-code:</strong> Xây dựng tool nhanh không cần full dev team. Phúc đã có kinh nghiệm này.</li>
+      <li><strong>AI trong Demo:</strong> Dùng AI để generate sample data, personalize demo content, create scenario variations nhanh.</li>
+    </ul>
+    <div class="tip-box">✓ Phúc nên thể hiện kinh nghiệm AI automation như một differentiator — ít fresher nào có điều này.</div>
+  </div>
+
+</div><!-- end section-knowledge -->
+
+
+<!-- ══════════════════════════════════════
+     SECTION 4: COMPANY INTEL
+══════════════════════════════════════ -->
+<div class="section" id="section-company">
+  <div class="sec-header">
+    <h2>Company Intelligence: Base.vn</h2>
+    <p>Hiểu Base đủ sâu để phỏng vấn như người đã làm việc ở đó 3 tháng</p>
+  </div>
+
+  <div class="company-grid">
+    <div class="company-item">
+      <h5>🏆 Thành tích nổi bật</h5>
+      <p>APEA 2023 — đơn vị ICT duy nhất thắng hạng mục Doanh nghiệp xuất sắc Châu Á Thái Bình Dương. Nền tảng quản trị đầu tiên chiến thắng giải này tại Việt Nam trong 16 năm.</p>
+    </div>
+    <div class="company-item">
+      <h5>📊 Scale</h5>
+      <p>Phục vụ hơn 10,000 doanh nghiệp SME. Khách hàng tiêu biểu: VIB, SCB, Bamboo, Vincommerce, Yody, VNExpress, Hoozing, Vissan — rất đa dạng ngành.</p>
+    </div>
+    <div class="company-item">
+      <h5>🎯 Positioning</h5>
+      <p>"Make in Vietnam" — nền tảng quản trị toàn diện. Không cạnh tranh với Salesforce ở enterprise — tập trung vào SME Việt với product phù hợp ngữ cảnh địa phương.</p>
+    </div>
+    <div class="company-item">
+      <h5>💼 Team Structure SoE</h5>
+      <p>SoE thuộc Customer Success. Làm việc song song với Business Consultant (Sales). Có SoE Leader và SoE Manager ở các vòng phỏng vấn sau.</p>
+    </div>
+    <div class="company-item">
+      <h5>📍 Location</h5>
+      <p>Lầu 2, Jasmine 1, Hado Centrosa, Phường Hoà Hưng, Quận 10, TP.HCM. Gần trung tâm, dễ di chuyển.</p>
+    </div>
+    <div class="company-item">
+      <h5>⏰ Working Hours</h5>
+      <p>T2-T6: 8:30–12:00 và 13:30–18:00. Thứ 7: 8:30–12:00. Có làm thứ 7 sáng — nên mentally prepare.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Văn hoá Base — 4 Core Traits cần thể hiện</h3>
+    <div style="margin-top:14px;">
+      <p style="font-size:14px; margin-bottom:10px;"><strong>1. Learn & Research</strong> — Tò mò vượt trội, tự học. <span class="tag accent">Phúc có: 3 đề tài NCKH, tự học SQL/Power BI</span></p>
+      <div class="progress-bar-wrap"><div class="progress-bar" style="width:85%"></div></div>
+
+      <p style="font-size:14px; margin-bottom:10px; margin-top:14px;"><strong>2. Revenue Oriented</strong> — Tư duy hướng kết quả, doanh thu. <span class="tag blue">Phúc có: đo được Master Data 46→98%, Win Rate mindset</span></p>
+      <div class="progress-bar-wrap"><div class="progress-bar" style="width:75%"></div></div>
+
+      <p style="font-size:14px; margin-bottom:10px; margin-top:14px;"><strong>3. Resilience</strong> — Bền bỉ, tham vọng. <span class="tag green">Phúc có: học bổng, SV giỏi-xuất sắc 2 năm, freelance song song học</span></p>
+      <div class="progress-bar-wrap"><div class="progress-bar" style="width:80%"></div></div>
+
+      <p style="font-size:14px; margin-bottom:10px; margin-top:14px;"><strong>4. Coachable</strong> — Tư duy mở, tiếp nhận feedback. <span class="tag">Cần thể hiện qua câu hỏi phỏng vấn — kể câu chuyện về lần thay đổi từ feedback</span></p>
+      <div class="progress-bar-wrap"><div class="progress-bar" style="width:70%"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Câu hỏi thông minh để hỏi ngược lại interviewer</h3>
+    <div style="font-size:14px; line-height:2; margin-top:10px;">
+      <p>💬 <em>"SoE thường phải xử lý mấy deal song song cùng lúc? Và thường deal nào mất nhiều thời gian nhất — giai đoạn nào?"</em></p>
+      <p>💬 <em>"Win Rate trung bình của team SoE hiện tại đang ở khoảng nào? Và benchmark ngành B2B SaaS VN thường là bao nhiêu?"</em></p>
+      <p>💬 <em>"SoE mới thường mất bao lâu để có thể độc lập run một buổi demo không cần leader support?"</em></p>
+      <p>💬 <em>"Khách hàng nào hoặc ngành nào hiện tại đang là sweet spot của Base?"</em></p>
+    </div>
+    <div class="tip-box">✓ Hỏi câu hỏi về metrics và process — không phải về benefits hay team outing. Thể hiện Revenue Oriented mindset.</div>
+  </div>
+
+</div><!-- end section-company -->
+
+
+<!-- ══════════════════════════════════════
+     SECTION 5: SALARY
+══════════════════════════════════════ -->
+<div class="section" id="section-salary">
+  <div class="sec-header">
+    <h2>Salary Strategy</h2>
+    <p>Cách trả lời về lương sao cho không mất điểm và không tự dìm mình</p>
+  </div>
+
+  <div class="card">
+    <h3>Thông tin về Package của Base</h3>
+    <table class="salary-table">
+      <tr>
+        <th>Component</th>
+        <th>Amount</th>
+        <th>Note</th>
+      </tr>
+      <tr>
+        <td>Lương cứng</td>
+        <td>8,000,000 VND</td>
+        <td>Fixed, không phụ thuộc KPI</td>
+      </tr>
+      <tr>
+        <td>Commission</td>
+        <td>Variable</td>
+        <td>% trên deal thắng, phụ thuộc Win Rate</td>
+      </tr>
+      <tr>
+        <td>OTE (On-Target Earnings)</td>
+        <td>10–20M+</td>
+        <td>Khi đạt đủ target. "+" = uncapped potential</td>
+      </tr>
+    </table>
+    <div class="tip-box">✓ OTE 10-20M cho fresher là competitive. Commission uncapped là lợi thế nếu Phúc perform tốt.</div>
+  </div>
+
+  <div class="card">
+    <h3>Cách trả lời khi được hỏi về kỳ vọng lương</h3>
+    <div class="answer-body open">
+      <div class="highlight-box">
+<strong>Scenario 1 — Họ hỏi trước khi offer:</strong>
+
+"Em hiểu Base có cấu trúc lương cứng + commission. Với fresher chưa có track record Win Rate, em nghĩ mức base 8M là hợp lý, và em sẽ tập trung vào phần commission — đó là nơi em có thể chứng minh giá trị và grow income theo đúng hiệu quả thực tế. Nếu trong 3-6 tháng đầu em hit target, em sẽ negotiate lại dựa trên kết quả."
+
+<strong>Scenario 2 — Sau khi họ offer:</strong>
+
+"Em cảm ơn đội ngũ đã offer. Em muốn hỏi thêm: OTE 10-20M đang dựa trên Win Rate target khoảng bao nhiêu %? Và commission được tính theo deal size hay số deal? Em muốn hiểu rõ để set kỳ vọng đúng từ đầu."
+
+<strong>Scenario 3 — Nếu muốn negotiate base cao hơn:</strong>
+
+"Em có một chút kinh nghiệm với CRM operations và SQL từ DKSH, và đã quen với việc ramp up nhanh trong môi trường mới. Anh/chị có flexibility nào để điều chỉnh base không, hoặc có milestone nào để review sớm hơn 3 tháng không?"</div>
+      <div class="warn-box">✗ ĐỪNG nói "em cần ít nhất X" khi chưa có leverage. Fresher chưa có Win Rate track record — hãy earn commission thay vì đòi base cao.</div>
+      <div class="tip-box">✓ Mục tiêu là thể hiện Revenue Oriented mindset ngay trong lúc nói về lương — "em earn bằng kết quả, không phải bằng title."</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Tư duy về lương dài hạn</h3>
+    <div style="font-size:14px; line-height:1.9; margin-top:12px;">
+      <p>Base nói rõ: <em>"Không giúp bạn giàu nhanh"</em> — đây là tín hiệu văn hoá. Nếu Phúc hỏi về lương quá nhiều hoặc show ra mình chỉ quan tâm đến income ngắn hạn, đó là red flag với interviewer.</p>
+      <p style="margin-top:10px;">Frame đúng: <strong>"Em invest vào năng lực trong 2 năm đầu, và income sẽ follow performance."</strong> Đây là ngôn ngữ phù hợp với văn hoá Base.</p>
+      <p style="margin-top:10px;">Benchmark thị trường để tham khảo: SoE fresher tại các SaaS company ở HCM thường range 8-12M base + commission. Base's package nằm trong range phổ biến.</p>
+    </div>
+  </div>
+
+</div><!-- end section-salary -->
+
+
+<!-- ══════════════════════════════════════
+     SECTION 6: STRENGTHS
+══════════════════════════════════════ -->
+<div class="section" id="section-strengths">
+  <div class="sec-header">
+    <h2>Điểm Mạnh & Positioning của Phúc</h2>
+    <p>Biết mình là ai — trước khi vào phòng phỏng vấn</p>
+  </div>
+
+  <div class="card" style="border-color:var(--accent); border-width:2px;">
+    <h3 style="color:var(--accent);">Unique Value Proposition của Đào Quang Phúc</h3>
+    <div style="font-size:15px; line-height:1.9; margin-top:14px;">
+      <p>Phúc không phải pure Sales, không phải pure Tech — và đó chính là lợi thế cho vị trí SoE.</p>
+      <p style="margin-top:10px;">Phúc là người có thể <strong>đọc data</strong> (SQL, SPSS, Power BI), <strong>thiết kế quy trình</strong> (từ DKSH), <strong>nói chuyện với khách hàng</strong> (từ freelance), và <strong>frame bằng ngôn ngữ kinh doanh</strong> (từ NCKH + ngành học TMĐT).</p>
+    </div>
+    <div class="tags" style="margin-top:16px;">
+      <span class="tag accent">Root Cause Thinking</span>
+      <span class="tag blue">CRM/SFA Operations</span>
+      <span class="tag green">Research Methodology</span>
+      <span class="tag accent">Client Discovery</span>
+      <span class="tag blue">Data Profiling</span>
+      <span class="tag green">Process Design</span>
+      <span class="tag">AI Automation</span>
+      <span class="tag">Stakeholder Communication</span>
+    </div>
+  </div>
+
+  <div class="group-label">Điểm mạnh vs. Điểm cần phát triển</div>
+
+  <div class="company-grid">
+    <div class="company-item" style="border-color: var(--green);">
+      <h5 style="color:var(--green);">✓ Điểm mạnh rõ ràng</h5>
+      <p>
+        — Data-driven thinking (46→98% story)<br>
+        — Root cause analysis mindset<br>
+        — Đã từng làm CRM/SFA operations<br>
+        — Tự học công cụ (SQL, AI automation)<br>
+        — Kinh nghiệm làm việc với khách hàng thật (freelance)<br>
+        — GPA học kỳ chuyên ngành 3.80 — cho thấy chuyên sâu khi focused
+      </p>
+    </div>
+    <div class="company-item" style="border-color: var(--accent);">
+      <h5 style="color:var(--accent);">△ Cần chuẩn bị trả lời</h5>
+      <p>
+        — Chưa có kinh nghiệm demo sản phẩm SaaS → Cần dùng thử Base trước<br>
+        — GPA tổng 3.05 — nếu hỏi, frame bằng "chuyên ngành GPA 3.80"<br>
+        — Chưa có B2B deal kinh nghiệm thực chiến → Dùng analogy từ freelance<br>
+        — Thời gian tại DKSH ngắn (2.5 tháng) → Nhấn vào impact, không phải thời gian
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Cách trả lời điểm yếu (Weakness Question)</h3>
+    <div class="answer-body open">
+      <div class="highlight-box">
+<strong>Option A — Weakness thật nhưng không chết deal:</strong>
+"Em chưa có kinh nghiệm đứng demo trước audience đông — vài chục người. Em đã thuyết trình trước hội đồng nghiên cứu và làm việc 1-1 với khách hàng freelance, nhưng scale lớn hơn là điều em đang chủ động học. Em đang làm bằng cách xem lại các recording demo mình tự practice và nhờ feedback từ người thân. Đó là gap em biết và đang actively close."
+
+<strong>Option B — Weakness về perfectionism (use sparingly):</strong>
+"Em đôi khi muốn hiểu quá sâu trước khi hành động — có lúc điều đó làm chậm. Tại DKSH em học được cách balance: research đủ để không sai, không phải research đến khi chắc chắn 100%. SoE là môi trường teach em cái này tốt — vì deadline demo không chờ."</div>
+      <div class="warn-box">✗ Đừng nói "em không có điểm yếu gì." Đừng nói weakness mà ảnh hưởng trực tiếp đến core JD.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Checklist ngày trước phỏng vấn</h3>
+    <div style="font-size:14px; line-height:2.2; margin-top:12px;">
+      <p>☐ Dùng thử ít nhất 1 module của Base.vn (đăng ký free trial)</p>
+      <p>☐ Đọc lại JD + CV của mình 2 lần — note 5 điểm match mạnh nhất</p>
+      <p>☐ Chuẩn bị 1 case study nhỏ: "Nếu một cửa hàng thời trang 50 nhân viên hỏi em Base có giải quyết được vấn đề quản lý đơn hàng không — em sẽ hỏi gì?"</p>
+      <p>☐ Luyện câu "Tell me about yourself" 3 lần thành tiếng, bấm giờ 90 giây</p>
+      <p>☐ Chuẩn bị 3 câu hỏi để hỏi ngược interviewer</p>
+      <p>☐ Mặc trang phục business casual — không quá formal, không quá casual</p>
+      <p>☐ Đến trước 15 phút — vừa đủ để observe văn phòng, không phải đợi 30 phút</p>
+    </div>
+  </div>
+
+</div><!-- end section-strengths -->
+
+</div><!-- end main -->
+
+<script>
+// ── TAB NAVIGATION ──
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── ANSWER TOGGLE ──
+function toggleAnswer(el) {
+  const body = el.nextElementSibling;
+  body.classList.toggle('open');
+  el.textContent = body.classList.contains('open') ? 'Thu gọn ↑' : 'Xem gợi ý →';
+}
+
+// ── PRACTICE MODE ──
+const practiceQs = [
+  { cat: "Giới thiệu", q: "Hãy giới thiệu bản thân trong 2 phút.", hint: "<strong>PREP:</strong> Present → Relevant past → Evidence → Future (tại sao Base). Kết bằng 'tại sao BASE cụ thể', không phải tại sao ngành." },
+  { cat: "Kinh nghiệm", q: "Kể chi tiết về dự án nâng Master Data từ 46% lên 98% tại DKSH.", hint: "Dùng STAR: Situation (DKSH đang deploy SFA mới) → Task → Action (data profiling, root cause, SQL, user guide) → Result (98%, sustainable). Kết: 'fix root cause không phải symptom'." },
+  { cat: "Định hướng", q: "Tại sao bạn chọn Solution Engineer thay vì Business Analyst hay Data Analyst?", hint: "SoE = duy nhất được làm cả hai đồng thời trong deal đang diễn ra. Win Rate là metric trung thực nhất. Đo được ngay." },
+  { cat: "Tư duy", q: "Khách hàng nói 'chúng tôi muốn real-time reporting cho tất cả nhân viên'. Bạn làm gì đầu tiên?", hint: "Không đồng ý ngay — 'real-time reporting' là solution, không phải problem. Hỏi: quy trình hiện tại, mất bao lâu, đã có trường hợp quyết định sai chưa? Discovery trước." },
+  { cat: "Về Base", q: "Bạn biết gì về sản phẩm và khách hàng của Base?", hint: "Base = all-in-one SaaS platform cho SME Việt. Module: HRM, Workflow, CRM, Project. 10,000+ doanh nghiệp. APEA 2023. Sweet spot: SME 50-1000 nhân viên." },
+  { cat: "Hành vi", q: "Kể về lần bạn thất bại hoặc mắc sai lầm và xử lý thế nào.", hint: "Freelance: skip wireframe validation → client reject sau 3 tuần → làm lại. Lesson: không assume dù đã có kinh nghiệm. Kết: tại sao điều này relevant với SoE (PoC/showcase stage)." },
+  { cat: "Tư duy", q: "Khách hàng nói 'Base đắt hơn đối thủ 30%'. Phản hồi của bạn?", hint: "Không defend giá ngay. Hỏi: đối thủ nào? Sau đó reframe từ cost sang ROI. Tính: tiết kiệm X giờ/tuần × Y người × mức lương → payback period. Chuyển từ 'đắt bao nhiêu' sang 'đáng bao nhiêu'." },
+  { cat: "Định hướng", q: "5 năm tới bạn muốn ở đâu?", hint: "Năm 1-2: SoE độc lập trong deal phức tạp. Năm 3-4: build solution framework cho ngành cụ thể. Năm 5: lead/manager. Link vào 'Key Players' path của Base." },
+  { cat: "Hành vi", q: "Bạn học nhanh như thế nào khi vào môi trường hoàn toàn mới?", hint: "Observe → Replicate → Adapt. Shadow họp dù không được giao. Gom câu hỏi rồi hỏi 1 lần. Học từ người giỏi nhất: không học workflow, học cách họ frame vấn đề." },
+  { cat: "Tư duy", q: "Mô tả cách bạn tiếp cận bài toán vận hành phức tạp chưa gặp bao giờ.", hint: "3 lens: Flow lens (ai làm gì, thông tin đi đâu), Data lens (dữ liệu ở đâu, độ tin cậy), Incentive lens (người thực thi đang được đo KPI gì?). Nhiều 'vấn đề quy trình' là vấn đề data/incentive." },
+  { cat: "Về Base", q: "Tại sao Base mà không phải Salesforce hay một SaaS nước ngoài?", hint: "Base phục vụ SME Việt với complexity đặc thù địa phương. Học sâu hơn ở đây trong 2 năm. Win Rate là KPI không thể blame vào người khác — trưởng thành nhanh hơn." },
+  { cat: "Về Base", q: "Base có văn hoá Revenue Oriented — bạn cảm thấy thế nào về điều đó?", hint: "Đây là lý do chính apply. Đã trải qua KPI rõ ràng tại DKSH. Win Rate không thể gian lận. Feedback để cải thiện, không phải để blame. Thích đo được kết quả của bản thân." },
+  { cat: "Case Study", q: "Một công ty phân phối 200 nhân viên đang báo cáo bằng Excel, mất 3 ngày cuối tháng để tổng hợp. Họ hỏi Base có giải quyết được không?", hint: "Discovery: hỏi về số lượng sales rep, số cấp báo cáo, nguồn data hiện tại. Sau đó map với Base module phù hợp (CRM/Report). Demo: so sánh as-is vs to-be, quantify 3 ngày → X giờ, tính tiết kiệm/năm." },
+  { cat: "Điểm yếu", q: "Điểm yếu lớn nhất của bạn là gì?", hint: "Chưa có kinh nghiệm demo trước audience đông. Đang chủ động close gap bằng practice + xem recording. Frame: 'Em biết gap này và đang actively close — đó là điểm khác biệt'." },
+  { cat: "Kinh nghiệm", q: "Tư vấn website freelance dạy bạn điều gì về làm việc với khách hàng?", hint: "Khách hàng không biết họ muốn gì, chỉ biết đau ở đâu. Học cách hỏi đúng: 'website cần làm gì để anh/chị thấy nó thành công?' thay vì 'muốn trông như thế nào'. Tư duy discovery." },
+  { cat: "Pressure", q: "Deal lớn, demo ngày mai nhưng hôm nay khách hàng thay đổi yêu cầu hoàn toàn. Bạn làm gì?", hint: "Bước 1: Không panic. Hỏi: thay đổi gì, tại sao ngay lúc này? Bước 2: Triage — phần nào giữ được. Bước 3: Báo Sales lead để align expectation. Áp lực không nguy hiểm — áp lực không có plan mới nguy hiểm." },
+  { cat: "Salary", q: "Kỳ vọng lương của bạn là bao nhiêu?", hint: "Frame: base 8M là fair với fresher chưa có track record. Em focus vào commission — đó là nơi chứng minh giá trị. Hỏi ngược: OTE 10-20M dựa trên Win Rate target bao nhiêu %?" },
+  { cat: "GPA", q: "GPA 3.05 của bạn — bạn có thể giải thích không?", hint: "Học kỳ chuyên ngành GPA 3.80 — khi focused đúng vào domain thì perform cao. GPA 3.05 reflect giai đoạn tìm hướng. Quan trọng hơn: dùng thời gian đó để build skills thực tế (DKSH, freelance, NCKH)." },
+  { cat: "Research", q: "Nghiên cứu khoa học của bạn liên quan gì đến vai trò Solution Engineer?", hint: "Research dạy: hypothesis trước khi kết luận, A/B testing thay vì gut feel, đọc số không bị bias. Trong SoE: khi KH nói 'cần CRM' — không vội đồng ý, hỏi thêm để kiểm tra đó là need hay assumed solution." },
+  { cat: "Câu hỏi ngược", q: "Bạn có câu hỏi gì cho chúng tôi không?", hint: "Hỏi về: Win Rate hiện tại của team SoE, số deal song song trung bình, thời gian ramp-up cho SoE mới, ngành/khách hàng đang là sweet spot. ĐỪNG hỏi về benefits, team outing, hay ngày nghỉ phép." }
+];
+
+let currentQ = 0;
+let shuffled = [];
+let started = false;
+
+function shuffle(arr) {
+  return [...arr].sort(() => Math.random() - 0.5);
+}
+
+function startPractice() {
+  shuffled = shuffle(practiceQs);
+  currentQ = 0;
+  started = true;
+  displayQ();
+}
+
+function displayQ() {
+  if (!started) return;
+  const q = shuffled[currentQ];
+  document.getElementById('prac-cat').textContent = q.cat;
+  document.getElementById('prac-q').textContent = q.q;
+  document.getElementById('prac-counter').textContent = `Câu ${currentQ + 1} / ${shuffled.length}`;
+  document.getElementById('hint-area').classList.remove('open');
+  document.getElementById('hint-text').innerHTML = shuffled[currentQ].hint;
+}
+
+function nextQ() {
+  if (!started) { startPractice(); return; }
+  currentQ = (currentQ + 1) % shuffled.length;
+  displayQ();
+}
+
+function toggleHint() {
+  if (!started) return;
+  const area = document.getElementById('hint-area');
+  area.classList.toggle('open');
+}
+</script>
+</body>
+</html>
